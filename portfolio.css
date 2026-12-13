@@ -81,3 +81,14 @@ main>section:not(.hero){border:0;padding:1px 0 20px}
 #home{gap:22px 0}.herofoot{margin-top:12px}
 main>.sculpture{max-width:580px;margin:40px auto}
 @media(max-width:760px){.hero-portrait{margin:22px auto 12px;max-width:460px}#home{display:flex;flex-direction:column;align-items:stretch}.hero-portrait{order:1}#home .intro{order:0}#home .herofoot{order:2}}
+@view-transition{navigation:auto}
+:root{--reader-face:"Space Grotesk";--glint:30%}
+body,select{font-family:var(--reader-face),Arial,sans-serif}
+header{view-transition-name:glass-navigation;background:radial-gradient(ellipse at var(--glint) 0%,#e6f5ff38,transparent 43%),linear-gradient(150deg,#728fa74f,#17232b99 58%,#76818c4f);backdrop-filter:blur(25px) saturate(1.55);border:1px solid #d4e2f455;box-shadow:inset 0 1px 1px #ffffff60,inset 0 -1px 3px #b6dbf52e,0 12px 36px #0006}
+header nav a,button,.resource{transition:background .18s,color .18s,transform .18s}button:active,.resource:active{transform:scale(.97)}
+@keyframes arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes depart{to{opacity:0;transform:translateY(-5px)}}
+@media(prefers-reduced-motion:no-preference){::view-transition-old(root){animation:depart .15s ease-in both}::view-transition-new(root){animation:arrive .29s ease-out both}.page-arrival main,dialog[open]{animation:arrive .25s ease-out both}.page-leaving main{animation:depart .13s both}}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*){animation-duration:.001s!important}}
+.connect,.resources{display:flex;align-items:center;gap:15px;flex-wrap:wrap}.connect{margin:22px 0;font-size:14px}.connect svg{display:block}.resources{padding:28px 0}.resources h2{font-size:28px;width:100%}.resource,.controls button,.connect button,.font-choice select{display:inline-block;border:1px solid #93adbf59;border-radius:18px;background:linear-gradient(145deg,#334755a8,#141c23bb);color:#dfedf5;padding:7px 14px}.font-choice select{color-scheme:dark}.font-choice{font:12px var(--mono);color:#adb9c3}.org-mark{width:60px;height:52px;object-fit:contain;float:right;margin:0 0 12px 16px;padding:5px;border-radius:8px;background:#f0f0ec}.research-figure{margin:30px 0}.research-figure img{width:100%;height:auto;border-radius:8px}.research-figure figcaption{color:var(--muted);font:13px/1.5 var(--mono);margin-top:8px}
+#resume-reader{width:min(900px,95vw);max-height:94vh}#resume-reader iframe{display:block;border:0;width:100%;height:65vh}.controls{border-top:1px solid var(--line);padding-top:18px;margin-top:18px}.controls p{color:var(--muted)}#frame,#flow{touch-action:pan-y;cursor:crosshair}footer{flex-wrap:wrap;gap:15px}

@@ -14,7 +14,7 @@ projects.push(
 {id:'nlp',name:'Earnings-call NLP Alpha Engine',type:'09 / LANGUAGE & MARKETS',art:'chart',summary:'Exploring management narratives and equity research signals.',body:'A prototype for examining earnings-call narratives using sentiment, uncertainty, semantic similarity, topic shifts and prepared remarks versus Q&A. The interface displays event-study, regression, ablation and risk modules. No claim is made that its signals or displayed returns are validated or profitable.',stack:'NLP · Semantic analysis · Quantitative research'});
 const timeline=[['SUMMER 2027 / INCOMING','Microsoft','Explore Engineering Intern · Redmond, WA.'],['NOV 2026 – PRESENT','Georgia Tech / Woodruff School','Undergraduate Mechatronics Researcher · Electromechanical platform for solid-state battery degradation, optical measurements and digital image correlation.'],['OCT 2026 – PRESENT','Cortex','Co-founder · Collaborative AI for research.'],['SEP 2026 – PRESENT','HyTech Racing','Mechanical Engineer · Aerodynamics & composites.'],['JUN 2025 – AUG 2026','University of Hong Kong','Lead Researcher · Dimple-body aerodynamics and CFD.']];
 const fall=[['PHYS 2211','Physics I'],['ENGL 1101','English Composition I'],['MATH 1552','Integral Calculus'],['INTA 1200','American Government'],['CS 1301','Intro to Computing (Python)']],spring=[['MATH 1553','Linear Algebra'],['CS 1371','Computing for Engineers'],['ENGL 1102','English Composition II'],['CHEM 1211K','Principles of Chemistry I'],['COE 2001','Statics'],['ME 1670','Intro to Engineering Graphics and Design']];
-const searchItems=[...projects.map(p=>({name:p.name,desc:p.summary,project:p.id})),...timeline.map(t=>({name:t[1],desc:t[2],href:'#experience'})),...fall.concat(spring).map(t=>({name:t.join(' — '),href:'#about'})),...['work','research','playground','notes','about','life','contact'].map(x=>({name:x[0].toUpperCase()+x.slice(1),href:'#'+x}))];let filtered=[];function search(){const q=$('search').value.toLowerCase().trim();filtered=searchItems.filter(x=>(x.name+' '+(x.desc||'')).toLowerCase().includes(q)).slice(0,18);$('results').innerHTML=filtered.map((x,i)=>`<button data-result="${i}">${esc(x.name)} ↗</button>`).join('')||'<p>No matching results.</p>'}function openSearch(){if(!$('palette').open)$('palette').showModal();$('search').value='';search();$('search').focus()}$('command').onclick=openSearch;document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openSearch()}});$('search').oninput=search;function pick(i){const x=filtered[i];if(!x)return;$('palette').close();location.href=x.project?'project-'+x.project+'.html':x.href.slice(1)+'.html'}$('results').onclick=e=>{const b=e.target.closest('[data-result]');if(b)pick(+b.dataset.result)};$('search').onkeydown=e=>{if(e.key==='Enter')pick(0)};document.querySelectorAll('dialog .close').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+const searchItems=[...projects.map(p=>({name:p.name,desc:p.summary,project:p.id})),...timeline.map(t=>({name:t[1],desc:t[2],href:'#experience'})),...fall.concat(spring).map(t=>({name:t.join(' — '),href:'#about'})),...['work','research','playground','about','life'].map(x=>({name:x[0].toUpperCase()+x.slice(1),href:'#'+x}))];let filtered=[];function search(){const q=$('search').value.toLowerCase().trim();filtered=searchItems.filter(x=>(x.name+' '+(x.desc||'')).toLowerCase().includes(q)).slice(0,18);$('results').innerHTML=filtered.map((x,i)=>`<button data-result="${i}">${esc(x.name)} ↗</button>`).join('')||'<p>No matching results.</p>'}function openSearch(){if(!$('palette').open)$('palette').showModal();$('search').value='';search();$('search').focus()}$('command').onclick=openSearch;document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openSearch()}});$('search').oninput=search;function pick(i){const x=filtered[i];if(!x)return;$('palette').close();location.href=x.project?'project-'+x.project+'.html':x.href.slice(1)+'.html'}$('results').onclick=e=>{const b=e.target.closest('[data-result]');if(b)pick(+b.dataset.result)};$('search').onkeydown=e=>{if(e.key==='Enter')pick(0)};document.querySelectorAll('dialog .close').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 const menu = $('menu');
 function closeMenu() {
   menu.setAttribute('aria-expanded', 'false');
@@ -28,7 +28,49 @@ document.addEventListener('keydown', event => {
     menu.focus();
   }
 });
-const oldSections = ['work','research','experience','playground','notes','about','life','contact'];
+const oldSections = ['work','research','experience','playground','about','life'];
 if (/\/(index\.html)?$/.test(location.pathname) && oldSections.includes(location.hash.slice(1))) {
   location.replace(location.hash.slice(1) + '.html');
+}
+
+const fontSelector = $('typeface');
+const fontNames = Array.from(fontSelector.options, option => option.value);
+function setTypeface(name) {
+  if (!fontNames.includes(name)) name = 'Space Grotesk';
+  document.documentElement.style.setProperty('--reader-face', '"' + name + '"');
+  fontSelector.value = name;
+}
+let savedFont;
+try { savedFont = localStorage.getItem('typeface'); } catch {}
+setTypeface(savedFont);
+fontSelector.onchange = () => {
+  setTypeface(fontSelector.value);
+  try { localStorage.setItem('typeface', fontSelector.value); } catch {}
+};
+const resumeButton = $('resume-open');
+if (resumeButton) resumeButton.onclick = () => {
+  const viewer = $('resume-reader');
+  viewer.querySelector('iframe').src ||= 'Shayan-Puri-Resume.pdf';
+  viewer.showModal();
+};
+const glass = document.querySelector('header');
+glass.addEventListener('pointermove', event => {
+  const box = glass.getBoundingClientRect();
+  glass.style.setProperty('--glint', (event.clientX - box.left) / box.width * 100 + '%');
+});
+// Older engines get a short entrance animation and an exit on internal link activation.
+const nativeTransitions = 'onpagereveal' in window && 'startViewTransition' in document;
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+if (!nativeTransitions && !reducedMotion.matches) {
+  document.body.classList.add('page-arrival');
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href]');
+    if (!link || event.defaultPrevented || event.button || event.ctrlKey || event.shiftKey || event.altKey || event.metaKey || link.target || link.hasAttribute('download')) return;
+    const url = new URL(link.href);
+    if (url.origin !== location.origin || url.pathname === location.pathname || !url.pathname.endsWith('.html')) return;
+    event.preventDefault();
+    document.body.classList.add('page-leaving');
+    setTimeout(() => location.assign(url.href), 130);
+  });
+  window.addEventListener('pageshow', () => document.body.classList.remove('page-leaving'));
 }
