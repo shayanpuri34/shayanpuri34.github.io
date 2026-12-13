@@ -75,3 +75,9 @@ main>section:not(.hero){border:0;padding:1px 0 20px}
 .home-bio{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(18px,6vw,90px);padding:24px 0 32px;color:#b9c2ca;font-size:17px;line-height:1.6}
 .home-bio p{margin:0}.home-bio a{text-decoration:underline;text-underline-offset:3px;color:var(--ice)}
 @media(max-width:650px){.home-bio{grid-template-columns:1fr}}
+
+.hero-portrait{margin:0 0 0 clamp(15px,3vw,50px);align-self:center}
+.hero-portrait img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid #ffffff29}
+#home{gap:22px 0}.herofoot{margin-top:12px}
+main>.sculpture{max-width:580px;margin:40px auto}
+@media(max-width:760px){.hero-portrait{margin:22px auto 12px;max-width:460px}#home{display:flex;flex-direction:column;align-items:stretch}.hero-portrait{order:1}#home .intro{order:0}#home .herofoot{order:2}}
