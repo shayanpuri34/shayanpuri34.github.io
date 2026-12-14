@@ -9,5 +9,17 @@ function gallery(){visiblePhotos=photoItems.filter(p=>category==='All'||p[2]===c
  }
  $('photoGrid').innerHTML = spreads.join('');
 }
-function showPhoto(i){photoIndex=(i+visiblePhotos.length)%visiblePhotos.length;const p=visiblePhotos[photoIndex];$('photoFull').src=personalMedia[p[0]];$('photoFull').alt=p[1];$('photoTitle').textContent=p[1];$('photoCaption').textContent=p[3]+' · '+(photoIndex+1)+' / '+visiblePhotos.length;if(!$('photoDialog').open)$('photoDialog').showModal()}
-$('photoFilters').addEventListener('click',e=>{const b=e.target.closest('[data-category]');if(b){category=b.dataset.category;gallery();$('photoFilters').querySelector('[aria-pressed=true]').focus()}});$('photoGrid').addEventListener('click',e=>{const b=e.target.closest('[data-photo]');if(b)showPhoto(+b.dataset.photo)});$('photoClose').onclick=()=>$('photoDialog').close();$('photoPrev').onclick=()=>showPhoto(photoIndex-1);$('photoNext').onclick=()=>showPhoto(photoIndex+1);$('photoDialog').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();showPhoto(photoIndex+(e.key==='ArrowLeft'?-1:1))}});gallery();
+function showPhoto(i){photoIndex=(i+visiblePhotos.length)%visiblePhotos.length;const p=visiblePhotos[photoIndex];$('photoFull').src=personalMedia[p[0]];$('photoFull').alt=p[1];$('photoTitle').textContent=p[1];$('photoCaption').textContent=p[3];if(!$('photoDialog').open)$('photoDialog').showModal()}
+$('photoFilters').addEventListener('click',e=>{const b=e.target.closest('[data-category]');if(b){category=b.dataset.category;gallery();$('photoFilters').querySelector('[aria-pressed=true]').focus()}});$('photoGrid').addEventListener('click',e=>{const b=e.target.closest('[data-photo]');if(b)showPhoto(+b.dataset.photo)});const viewer = $('photoDialog');
+async function dismissPhoto() {
+  if (!viewer.open || viewer.classList.contains('closing')) return;
+  viewer.classList.add('closing');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+    await viewer.animate([{opacity:1},{opacity:0,transform:'translateY(5px)'}],{duration:160,easing:'ease-in'}).finished;
+  viewer.close();
+  viewer.classList.remove('closing');
+}
+$('photoClose').onclick=dismissPhoto;
+viewer.addEventListener('cancel',e=>{e.preventDefault();dismissPhoto()});
+viewer.addEventListener('click',e=>{if(e.target===viewer)dismissPhoto()});
+gallery();
