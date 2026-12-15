@@ -1,0 +1,27 @@
+.print-wall {
+  --row-height: clamp(185px, 22vw, 320px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: clamp(6px, .85vw, 14px);
+}
+.print-wall .print {
+  flex: var(--ratio) 1 calc(var(--ratio) * var(--row-height));
+  min-width: 0;
+  border: 0;
+  border-radius: 3px;
+  padding: 0;
+  overflow: hidden;
+  background: transparent;
+  cursor: zoom-in;
+  line-height: 0;
+}
+.print img { display: block; width: 100%; height: auto; transition: transform .45s ease; }
+.print[hidden] { display: none; }
+.print:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .print:hover img { transform: scale(1.018); }
+}
+@media (max-width:600px) {
+  .print-wall { --row-height: 145px; }
+}
